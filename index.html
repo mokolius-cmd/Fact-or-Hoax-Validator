@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDN News - Fact or Hoax Flow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #FAFAFC;
+            --bg-card: #FFFFFF;
+            --text-main: #1A1A1E;
+            --text-muted: #6C727F;
+            --purple-brand: #5D38F5;
+            --purple-light: #EEECFF;
+            --red-accent: #FF3B30;
+            --green-success: #34C759;
+            --orange-roti: #FF9F0A;
+            --orange-light: #FFF9F0;
+            --border-color: #EAEAEF;
+            --radius-xl: 24px;
+            --radius-md: 14px;
+            --shadow-smooth: 0px 14px 40px rgba(93, 56, 245, 0.04), 0px 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 48px;
+            max-width: 600px;
+        }
+
+        .header-container h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .header-container p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Grid Container */
+        .flow-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            width: 100%;
+            max-width: 1280px;
+            align-items: start;
+        }
+
+        /* Card Wrapper (Simulasi Phone Mockup Clean) */
+        .step-wrapper {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: var(--shadow-smooth);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .step-wrapper:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 20px 48px rgba(93, 56, 245, 0.08);
+        }
+
+        /* Step Badge Number */
+        .step-number {
+            position: absolute;
+            top: -16px;
+            left: 24px;
+            background: var(--purple-brand);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 6px 16px;
+            border-radius: 100px;
+            box-shadow: 0 4px 12px rgba(93, 56, 245, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .step-title-text {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* App Header Inside Card */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-logo {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-logo span {
+            color: var(--purple-brand);
+        }
+
+        .partner-tag {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            background: var(--bg-main);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .badge.artikel { background: var(--purple-light); color: var(--purple-brand); }
+        .badge.kuis { background: #FFF0F0; color: var(--red-accent); }
+
+        .meta-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-left: 8px;
+        }
+
+        /* Content Typography */
+        .card-content h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Image Placeholder / Creative Vector Area */
+        .image-placeholder {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #F3F0FF 0%, #E8E3FF 100%);
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* UI Interactive Elements */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--purple-brand);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover { background: #4724D6; }
+
+        .btn-danger {
+            background: var(--red-accent);
+            color: #FFFFFF;
+        }
+
+        .btn-danger:hover { background: #E02B20; }
+
+        /* Quiz Options */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option.correct {
+            border-color: var(--green-success);
+            background-color: #E8F9EE;
+            color: #1E7E34;
+            font-weight: 600;
+        }
+
+        .option-alpha {
+            font-weight: 700;
+            margin-right: 12px;
+            color: var(--text-muted);
+        }
+
+        .option.correct .option-alpha {
+            color: var(--green-success);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            background: var(--bg-main);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--purple-brand);
+            background: #FFF;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .checkbox-container input {
+            margin-top: 2px;
+        }
+
+        /* Voucher Area */
+        .voucher-box {
+            background: var(--orange-light);
+            border: 2px dashed var(--orange-roti);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .voucher-brand {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--orange-roti);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .voucher-amount {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .code-badge {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: var(--purple-brand);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .info-footer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* SVG Illustrative decorations */
+        .wifi-icon {
+            width: 48px;
+            height: 48px;
+            fill: var(--purple-brand);
+            opacity: 0.8;
+        }
+
+        .celebrate-title {
+            color: var(--purple-brand);
+            font-weight: 800;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 16px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>IDN NEWS Flow</h1>
+        <p>Versi bersih & kekinian dari langkah edukasi "Fact or Hoax" KRL Wi-Fi</p>
+    </div>
+
+    <div class="flow-container">
+
+        <div class="step-wrapper">
+            <div class="step-number">
+                <span>2</span>
+                <span class="step-title-text">Baca Artikel</span>
+            </div>
+            
+            <div class="app-header">
+                <div class="brand-logo">IDN<span>NEWS</span></div>
+                <div class="partner-tag">Settlesoft Partner</div>
+            </div>
+
+            <div class="card-content">
+                <div>
+                    <span class="badge artikel">Artikel</span>
+                    <span class="meta-text">Sains • 7 Mei 2025</span>
+                </div>
+                <h3>Radiasi Wi-Fi KRL Bukan Penyebab Pikun!</h3>
+                
+                <div class="image-placeholder">
+                    <svg class="wifi-icon" viewBox="0 0 24 24">
+                        <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4V21zm0-6.14a5.87 5.87 0 0 0-4.15-1.72A5.86 5.86 0 0 0 3.7 14.85l-1.41-1.41a7.84 7.84 0 0 1 5.56-2.3c2.14 0 4.07.87 5.56 2.3l-1.41 1.42zm0-4.24a10.1 10.1 0 0 0-7.07-2.93 10.07 10.07 0 0 0-7.07 2.93L.45 9.2A12.06 12.06 0 0 1 12 5.76c3.34 0 6.37 1.36 8.54 3.55l-1.42 1.41z"/>
+                    </svg>
+                </div>
+
+                <p>Beredar rumor bahwa radiasi Wi-Fi di KRL dapat menyebabkan pusing hingga pikun. Benarkah demikian?</p>
+                
+                <button class="btn btn-danger">BACA SELENGKAPNYA</button>
+            </div>
+        </div>
+
+        <div class="step-wrapper">
+            <div class="step-number">
+                <span>3</span>
+                <span class="step-title-text">Jawab Kuis</span>
+            </div>
+            
+            <div class="app-header">
+                <div class="brand-logo">IDN<span>NEWS</span></div>
+                <div class="partner-tag">Settlesoft Partner</div>
+            </div>
+
+            <div class="card-content">
+                <div>
+                    <span class="badge kuis">Kuis</span>
+                </div>
+                <h3>Menurut artikel di atas, apa penyebab utama pusing di KRL?</h3>
+                
+                <div class="quiz-options">
+                    <div class="option">
+                        <span class="option-alpha">A.</span> Radiasi Wi-Fi yang kuat
+                    </div>
+                    <div class="option correct">
+                        <span class="option-alpha">B.</span> Kurang tidur & dehidrasi ✓
+                    </div>
+                    <div class="option">
+                        <span class="option-alpha">C.</span> Sinyal operator lemah
+                    </div>
+                    <div class="option">
+                        <span class="option-alpha">D.</span> Polusi udara luar
+                    </div>
+                </div>
+
+                <button class="btn btn-primary">KIRIM JAWABAN</button>
+            </div>
+        </div>
+
+        <div class="step-wrapper">
+            <div class="step-number">
+                <span>4</span>
+                <span class="step-title-text">Klaim Reward</span>
+            </div>
+            
+            <div class="app-header">
+                <div class="brand-logo">IDN<span>NEWS</span></div>
+                <div class="partner-tag">Settlesoft Partner</div>
+            </div>
+
+            <div class="card-content">
+                <h3 class="celebrate-title">SELAMAT! 🎉</h3>
+                <p style="text-align: center; margin-bottom: 16px;">Kamu berhak mendapatkan reward menarik dari merchant pilihan.</p>
+                
+                <div class="form-group">
+                    <label class="form-label">Nomor WhatsApp Kamu</label>
+                    <input type="tel" class="form-input" placeholder="08xxxxxxxxxx">
+                </div>
+
+                <label class="checkbox-container">
+                    <input type="checkbox" checked>
+                    <span>Saya setuju dengan syarat dan ketentuan yang berlaku.</span>
+                </label>
+
+                <button class="btn btn-primary">KLAIM SEKARANG</button>
+            </div>
+        </div>
+
+        <div class="step-wrapper">
+            <div class="step-number">
+                <span>5</span>
+                <span class="step-title-text">Dapatkan Voucher</span>
+            </div>
+            
+            <div class="app-header">
+                <div class="brand-logo">IDN<span>NEWS</span></div>
+                <div class="partner-tag">Settlesoft Partner</div>
+            </div>
+
+            <div class="card-content">
+                <h3 class="celebrate-title">INI REWARDMU! 🎁</h3>
+                
+                <div class="voucher-box">
+                    <div class="voucher-brand">Roti'O</div>
+                    <div class="voucher-amount">DISKON 30%</div>
+                    <div class="code-badge">ROTIO30</div>
+                </div>
+
+                <p style="text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--red-accent); margin-bottom: 16px;">
+                    ⏳ Berlaku hari ini sampai 23:59 WIB
+                </p>
+
+                <div class="info-footer">
+                    Anda bisa login kembali ke platform ini di kemudian hari dengan menggunakan nomor WA Anda.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
